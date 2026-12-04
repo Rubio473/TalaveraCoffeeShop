@@ -24,6 +24,8 @@ public class Reportes {
     private final Label paginas = new Label(), estado = new Label();
     private final List<String[]> catalogo = new ArrayList<>();
     private final List<Integer> ids = new ArrayList<>();
+    private final Button analizar = new Button("Analizar ventas con IA");
+    private String resumen="";
     private JasperPrint reporte;
     private int pagina;
 
@@ -38,6 +40,7 @@ public class Reportes {
             tipo.getItems().add(datos[1]);
         }
         Button generar = new Button("Generar vista previa");
+        analizar.setOnAction(e -> analizarVentas());
         generar.setOnAction(e -> generar());
         anterior.setOnAction(e -> mostrar(pagina-1));
         siguiente.setOnAction(e -> mostrar(pagina+1));
@@ -50,7 +53,7 @@ public class Reportes {
         hoja.setFitWidth(680);
         ScrollPane vista = new ScrollPane(hoja);
         HBox fechas = new HBox(8,new Label("Desde"),desde,new Label("Hasta"),hasta,new Label("Grupo"),grupo);
-        VBox panel = new VBox(8,new HBox(8,tipo,generar,exportar),fechas,new HBox(8,anterior,paginas,siguiente,estado),vista);
+        VBox panel = new VBox(8,new HBox(8,tipo,generar,analizar,exportar),fechas,new HBox(8,anterior,paginas,siguiente,estado),vista);
         VBox.setVgrow(vista,Priority.ALWAYS);
         panel.setPadding(new Insets(15));
         secciones.getTabs().add(new Tab("Reportes",panel));
@@ -61,12 +64,13 @@ public class Reportes {
         return catalogo.get(tipo.getSelectionModel().getSelectedIndex())[2];
     }
     private void limpiar() {
-        reporte=null; hoja.setImage(null); paginas.setText(""); estado.setText("");
+        resumen=""; reporte=null; hoja.setImage(null); paginas.setText(""); estado.setText("");
         anterior.setDisable(true); siguiente.setDisable(true); exportar.setDisable(true);
     }
     private void filtros() {
         limpiar();
         String modo=modo();
+        analizar.setDisable(!catalogo.get(tipo.getSelectionModel().getSelectedIndex())[0].equals("ingresos"));
         boolean clasificacion=modo.equals("categoria") || modo.equals("subcategoria");
         boolean fechas=!clasificacion && !modo.equals("inventario");
         desde.setDisable(!fechas); hasta.setDisable(!fechas || modo.equals("dia"));
@@ -90,8 +94,36 @@ public class Reportes {
             grupo.getSelectionModel().selectFirst();
         } catch (SQLException ex) { estado.setText(ex.getMessage()); }
     }
+    private void analizarVentas() {
+        LocalDate inicio=desde.getValue(), fin=hasta.getValue();
+        if(inicio==null || fin==null || fin.isBefore(inicio)) { estado.setText("Revisa las fechas."); return; }
+        try {
+            String datos=coffeshop.service.AnalisisVentas.datos(conexion,inicio,fin);
+            Dialog<ButtonType> ventana=new Dialog<>();
+            ventana.initOwner(secciones.getScene().getWindow());
+            ventana.setTitle("Análisis de ventas con IA");
+            TextArea cifras=new TextArea(datos); cifras.setEditable(false); cifras.setPrefRowCount(7);
+            TextArea borrador=new TextArea(); borrador.setWrapText(true); borrador.setPrefRowCount(5);
+            Label aviso=new Label("Generando con LM Studio…");
+            ventana.getDialogPane().setContent(new VBox(8,cifras,aviso,borrador));
+            ventana.getDialogPane().getButtonTypes().addAll(ButtonType.OK,ButtonType.CANCEL);
+            ventana.getDialogPane().lookupButton(ButtonType.OK).setDisable(true);
+            javafx.concurrent.Task<String> tarea=new javafx.concurrent.Task<>() {
+                protected String call() throws Exception { return coffeshop.service.AnalisisVentas.resumir(datos); }
+            };
+            tarea.setOnSucceeded(e->{borrador.setText(tarea.getValue()); aviso.setText("Revisa el resumen antes de incluirlo en el PDF."); ventana.getDialogPane().lookupButton(ButtonType.OK).setDisable(false);});
+            tarea.setOnFailed(e->aviso.setText("Revisa que LM Studio esté activo en el puerto 1234 y que el modelo esté disponible."));
+            Thread hilo=new Thread(tarea); hilo.setDaemon(true); hilo.start();
+            if(ventana.showAndWait().orElse(ButtonType.CANCEL)==ButtonType.OK) {
+                resumen=borrador.getText().strip(); generar();
+            } else tarea.cancel(true);
+        } catch(Exception ex) {estado.setText(ex.getMessage());}
+    }
+
     private void generar() {
+        String comentario=resumen;
         limpiar();
+        resumen=comentario;
         try {
             Map<String,Object> parametros=new HashMap<>();
             String filtro="Productos activos";
@@ -108,6 +140,7 @@ public class Reportes {
                 if(indice<0) throw new IllegalArgumentException("Selecciona un grupo.");
                 parametros.put("GRUPO",ids.get(indice)); filtro=grupo.getValue();
             }
+            parametros.put("RESUMEN",resumen);
             parametros.put("FILTRO",filtro);
             parametros.put("LOGO",Path.of("reportes","logo.png").toAbsolutePath().toString());
             String nombre=catalogo.get(tipo.getSelectionModel().getSelectedIndex())[0];
