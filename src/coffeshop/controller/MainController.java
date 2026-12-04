@@ -76,6 +76,7 @@ public class MainController {
         impuestoCombo.setOnAction(e -> { caja.impuesto=impuestoCombo.getValue(); actualizarCarrito(); });
         refrescarProductos(); actualizarCarrito(); actualizarVentas(); nuevoProducto();
         new Administracion(caja.bd,secciones,()->ejecutar(()->{ caja.recargar(); refrescarProductos(); })).abrir();
+        new Reportes(caja.bd.getConexion(),secciones).abrir();
         estado("Listo. Selecciona un producto para comenzar.", false);
     }
     private SimpleStringProperty texto(String s) { return new SimpleStringProperty(s); }

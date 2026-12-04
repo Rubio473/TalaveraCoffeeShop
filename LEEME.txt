@@ -1,8 +1,12 @@
 Talavera Coffee Shop
-Eclipse: File > Import > Existing Projects into Workspace > Select archive file.
-Ejecuta TalaveraEtapaCaja.launch con JDK 21 en Windows.
-También puedes extraer el ZIP y ejecutar ejecutar.ps1 desde PowerShell.
-
+Extrae el ZIP. En Eclipse elige File > Import > Maven > Existing Maven Projects.
+Selecciona la carpeta TalaveraReportes que contiene pom.xml. Pulsa Finish.
+En la primera importación Maven necesita internet para descargar JasperReports.
+Si Eclipse todavía muestra errores, clic derecho en el proyecto > Maven > Update Project.
+Ejecuta TalaveraReportes.launch con JDK 21 en Windows.
+En Reportes elige el informe y los filtros, genera la vista previa y pulsa Exportar PDF.
+Los ingresos netos descuentan devoluciones por la fecha en que se registraron. El reporte de ventas por categoría usa la clasificación actual del producto.
+La base incluida trae ventas de octubre de 2026. Puedes usar ese mes para probar el informe por periodo.
 La base local incluida es la base relacional del integrador con el catálogo ampliado.
 Para SQL Server: usa 01_Crear_base.sql en una instalación nueva y después 03_Talavera_SQLServer.sql una sola vez sobre el esquema original. Si ya aplicaste otro avance, usa una copia del esquema original. Configura TALAVERA_SERVIDOR, TALAVERA_USUARIO y TALAVERA_CLAVE en el entorno de ejecución de Eclipse.
 El catálogo de práctica inicia con 20 unidades por presentación y mínimo 5. Las imágenes iniciales son fichas ilustrativas reemplazables.
