@@ -1,0 +1,52 @@
+package coffeshop.service;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public abstract class ConexionBD {
+    private static ConexionBD instanciaUnica;
+    private Connection conexion;
+    private String url;
+    private String usuario;
+    private String password;
+
+    
+    public ConexionBD( String servidor, String baseDatos, String usuario, String password) {
+        this.usuario = usuario;
+        this.password = password;
+        this.url = this.construirURL(servidor, baseDatos);
+        conectar(); 
+    }
+
+ protected abstract String construirURL( String servidor, String baseDatos);   
+ 
+    
+    
+    
+    private void conectar() {
+        try {
+            conexion = DriverManager.getConnection(url, usuario, password);
+            System.out.println("âœ… ConexiÃ³n establecida correctamente con " + url);
+        } catch (SQLException e) {
+            System.err.println("âŒ Error al conectar a la BD: " + e.getMessage());
+        }
+    }
+
+    
+    public Connection getConexion() {
+        return conexion;
+    }
+
+    public void cerrarConexion() {
+        try {
+            if (conexion != null && !conexion.isClosed()) {
+                conexion.close();
+                System.out.println("âœ… ConexiÃ³n cerrada correctamente.");
+                instanciaUnica = null; 
+            }
+        } catch (SQLException e) {
+            System.err.println("âŒ Error al cerrar la conexiÃ³n: " + e.getMessage());
+        }
+    }
+}

@@ -1,6 +1,0 @@
-Esta entrega incluye cuatro módulos de JavaFX 21.0.12 y sus bibliotecas nativas
-para Windows x64, procedentes del SDK instalado en el equipo.
-Los avisos y licencias originales de esos módulos se encuentran en legal.
-JavaFX se distribuye bajo GNU GPL versión 2 con Classpath Exception, junto con
-los avisos de componentes de terceros indicados en sus archivos legales.
-El JDK y Eclipse no se incluyen en este archivo ZIP.

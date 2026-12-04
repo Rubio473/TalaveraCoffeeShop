@@ -1,0 +1,104 @@
+M001	Espresso	40.00	Caliente
+M002	Espresso Macchiato	45.00	Caliente
+M003	Espresso Americano	50.00	Caliente
+M004	Espresso Americano	50.00	Frío
+M005	Espresso Americano con leche	55.00	Caliente
+M006	Espresso Americano con leche	55.00	Frío
+M007	Cappuccino	60.00	Caliente
+M008	Cappuccino	67.00	Frío
+M009	Cappuccino	67.00	Frapé
+M010	Latte Macchiato	60.00	Caliente
+M011	Latte Macchiato	67.00	Frío
+M012	Latte Macchiato	67.00	Frapé
+M013	Macchiato Caramelo	72.00	Caliente
+M014	Macchiato Caramelo	78.00	Frío
+M015	Macchiato Caramelo	78.00	Frapé
+M016	Moka blanco	72.00	Caliente
+M017	Moka blanco	78.00	Frío
+M018	Moka blanco	78.00	Frapé
+M019	Moka oscuro	72.00	Caliente
+M020	Moka oscuro	78.00	Frío
+M021	Moka oscuro	78.00	Frapé
+M022	Lechero	58.00	Caliente
+M023	Lechero	65.00	Frío
+M024	Lechero	65.00	Frapé
+M025	Chai	70.00	Caliente
+M026	Chai	76.00	Frío
+M027	Chai	76.00	Frapé
+M028	Café Turco	70.00	Caliente
+M029	Dirty Chai	70.00	Caliente
+M030	Dirty Chai	75.00	Frío
+M031	Flat White	60.00	Caliente
+M032	Tisana Black Cherry	62.00	Caliente
+M033	Tisana Black Cherry	66.00	Frío
+M034	Tisana Sweet Tangerine	62.00	Caliente
+M035	Tisana Sweet Tangerine	66.00	Frío
+M036	Tisana Princess Peach	62.00	Caliente
+M037	Tisana Princess Peach	66.00	Frío
+M038	Tisana Mango Manila	62.00	Caliente
+M039	Tisana Mango Manila	66.00	Frío
+M040	Té negro	62.00	Caliente
+M041	Té negro	66.00	Frío
+M042	Té verde	62.00	Caliente
+M043	Té verde	66.00	Frío
+M044	Té de jengibre limón	65.00	
+M045	Matcha	68.00	
+M046	Limonada natural	55.00	
+M047	Fresa limón	60.00	
+M048	Agua de fresa	60.00	
+M049	Limonada con té negro	60.00	
+M050	Mictlán	65.00	
+M051	Miree	65.00	
+M052	Agua mineral para limonada	10.00	
+M053	Coco de fresa	77.00	
+M054	Choco plátano	77.00	
+M055	Plátano	77.00	
+M056	Carga de espresso	17.00	
+M057	Vaso de leche (250 ml)	50.00	
+M058	Leche de almendras	14.00	
+M059	Botella de agua mineral	47.00	
+M060	Leche deslactosada	47.00	
+M061	Panqueques	95.00	
+M062	Chilaquiles	167.00	
+M063	Entomatadas	187.00	
+M064	Enmoladas Tonantzin	224.00	
+M065	Molletes	147.00	
+M066	Tala Toast	89.00	
+M067	Huevos al gusto	138.00	
+M068	Omelette Chichotl	140.00	
+M069	Pa’ todos hay	260.00	
+M070	Guacamole Talavera	120.00	
+M071	Chalupitas	89.00	
+M072	Queso fundido	155.00	
+M073	Quesadillas Cinteotl	169.00	
+M074	Machete (1 guiso)	47.00	
+M075	Machete mixto	57.00	
+M076	Huarache	161.00	
+M077	Tlacoyos	120.00	
+M078	Cemita Talavera	125.00	
+M079	Cemita de milanesa	198.00	
+M080	Torta Waaj	125.00	
+M081	Enchiladas Kahlo	187.00	
+M082	Huevos poblanos	197.00	
+M083	Gorditas de chicharrón prensado	168.00	
+M084	Sándwich Pacamara	146.00	
+M085	Burger Tlicue	156.00	
+M086	Burger Tibor	197.00	
+M087	Orden de papas gajo	67.00	
+M088	Tortillas	20.00	
+M089	Totopos	17.00	
+M090	Frijoles	17.00	
+M091	Huevo	15.00	
+M092	Sirloin marinado extra	45.00	
+M093	Baño de mole	25.00	
+M094	Copa Xocotl	50.00	
+M095	Cazuela Tlali	110.00	
+M096	Cazuela Tletl	115.00	
+M097	Omelette Chilchilli	70.00	
+M098	Elotes asados	50.00	
+M099	Hamburguesa Kan	100.00	
+M100	Hamburguesa Tlaloc	140.00	
+M101	Cemita de embutidos	90.00	
+M102	Carne a la tampiqueña	150.00	
+M103	Tacos veganos al pastor	75.00	
+M104	Tacos gobernador	90.00	
