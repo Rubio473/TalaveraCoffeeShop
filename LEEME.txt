@@ -1,0 +1,11 @@
+Talavera Coffee Shop
+Eclipse: File > Import > Existing Projects into Workspace > Select archive file.
+Ejecuta TalaveraEtapaCaja.launch con JDK 21 en Windows.
+También puedes extraer el ZIP y ejecutar ejecutar.ps1 desde PowerShell.
+
+La base local incluida es la base relacional del integrador con el catálogo ampliado.
+Para SQL Server: usa 01_Crear_base.sql en una instalación nueva y después 03_Talavera_SQLServer.sql una sola vez sobre el esquema original. Si ya aplicaste otro avance, usa una copia del esquema original. Configura TALAVERA_SERVIDOR, TALAVERA_USUARIO y TALAVERA_CLAVE en el entorno de ejecución de Eclipse.
+El catálogo de práctica inicia con 20 unidades por presentación y mínimo 5. Las imágenes iniciales son fichas ilustrativas reemplazables.
+En inventario, selecciona un producto para cambiar su mínimo, imagen o clasificación. Un ajuste positivo agrega unidades y uno negativo las resta.
+En Caja elige el descuento y el impuesto aplicables. El cálculo redondea el precio por unidad a centavos.
+Para una devolución, busca el folio y selecciona un renglón o devuelve todo el saldo. El comprobante aparece al confirmar.

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="coffeshop.controller.MainController">
+  <top><VBox spacing="3" styleClass="cabecera">
+    <Label text="Talavera Coffee Shop" styleClass="marca"/>
+  </VBox></top>
+  <center><TabPane fx:id="secciones" tabClosingPolicy="UNAVAILABLE">
+    <tabs>
+      <Tab fx:id="tabCaja" text="1. Caja de ventas">
+        <content><HBox spacing="18" styleClass="contenido">
+          <VBox spacing="12" HBox.hgrow="ALWAYS">
+            <Label text="Venta actual" styleClass="titulo"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+              <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Producto"/><TextField fx:id="buscarField" promptText="Buscar por nombre"/><ListView fx:id="resultadosLista" managed="false" visible="false" fixedCellSize="25" minHeight="28" focusTraversable="false" onMouseClicked="#elegirResultado"/><ComboBox fx:id="productoCombo" maxWidth="Infinity" prefWidth="210" minWidth="140"/></VBox>
+              <VBox spacing="5"><Label text="Presentación"/><ComboBox fx:id="presentacionCombo" prefWidth="115"/></VBox>
+              <VBox spacing="5"><Label text="Precio"/><Label fx:id="precioLabel" text="—" prefHeight="32" minWidth="75"/></VBox>
+              <VBox spacing="5"><Label text="Cantidad"/><TextField fx:id="cantidadField" text="1" prefWidth="70" maxWidth="70"/></VBox>
+              <Button fx:id="agregarButton" text="Agregar" onAction="#agregarAlTicket" styleClass="principal" translateY="11"/>
+            </HBox>
+            <TableView fx:id="carritoTabla" VBox.vgrow="ALWAYS" prefHeight="290">
+              <columns>
+                <TableColumn fx:id="carritoProducto" text="Producto" prefWidth="255"/>
+                <TableColumn fx:id="carritoCantidad" text="Cant." prefWidth="65"/>
+                <TableColumn fx:id="carritoPrecio" text="Precio" prefWidth="95"/>
+                <TableColumn fx:id="carritoSubtotal" text="Subtotal" prefWidth="100"/>
+              </columns>
+            </TableView>
+            <HBox spacing="10"><Button fx:id="quitarButton" text="Quitar seleccionado" onAction="#quitarDelTicket"/><Button fx:id="cancelarButton" text="Cancelar venta actual" onAction="#cancelarVenta"/></HBox>
+            <HBox spacing="8" alignment="CENTER_RIGHT"><Label text="Descuento %"/><ComboBox fx:id="descuentoCombo"/><Label text="Impuesto %"/><ComboBox fx:id="impuestoCombo"/><Label text="TOTAL" styleClass="titulo"/><Label fx:id="totalLabel" text="\$0.00" styleClass="importe"/></HBox>
+            <HBox spacing="14" alignment="CENTER_LEFT">
+              <VBox spacing="5"><Label text="Forma de pago"/><ComboBox fx:id="pagoCombo" prefWidth="125"/></VBox>
+              <VBox spacing="5"><Label text="Efectivo recibido"/><TextField fx:id="efectivoField" promptText="Ej. 100.00" prefWidth="155" maxWidth="155"/></VBox>
+              <VBox spacing="5"><Label text="Cambio"/><Label fx:id="cambioLabel" text="—" styleClass="cambio"/></VBox>
+            </HBox>
+            <Button fx:id="cobrarButton" text="Finalizar venta y generar ticket" onAction="#finalizarVenta" styleClass="principal" maxWidth="Infinity"/>
+          </VBox>
+          <VBox spacing="10" minWidth="300" prefWidth="320" maxWidth="320">
+            <Label text="Último ticket generado" styleClass="titulo"/>
+            <TextArea fx:id="ticketArea" editable="false" wrapText="true" styleClass="ticket" VBox.vgrow="ALWAYS" promptText="El ticket aparecerá aquí al finalizar una venta."/>
+            <Label text="Pasos:&#10;1. Agrega productos.&#10;2. Elige la forma de pago.&#10;3. Finaliza y entrega el cambio." wrapText="true" styleClass="ayuda"/>
+          </VBox>
+        </HBox></content>
+      </Tab>
+      <Tab fx:id="tabProductos" text="2. Productos">
+        <content><HBox spacing="24" styleClass="contenido">
+          <VBox spacing="12" HBox.hgrow="ALWAYS"><Label text="Catálogo de productos" styleClass="titulo"/>
+            <TableView fx:id="productosTabla" VBox.vgrow="ALWAYS">
+              <columns><TableColumn fx:id="productoCodigo" text="Código" prefWidth="100"/><TableColumn fx:id="productoNombre" text="Nombre" prefWidth="290"/><TableColumn fx:id="productoPrecio" text="Precio final" prefWidth="120"/></columns>
+            </TableView>
+            <Label text="Selecciona una fila para modificar su nombre o precio." wrapText="true" styleClass="ayuda"/>
+          </VBox>
+          <VBox spacing="10" minWidth="310" prefWidth="330" maxWidth="330">
+            <Label text="Agregar o modificar" styleClass="titulo"/>
+            <Label text="Código único (letras y números)"/><TextField fx:id="codigoField" promptText="Ej. P007 · Máximo 20 caracteres"/>
+            <Label text="Nombre del producto"/><TextField fx:id="nombreField" promptText="Ej. Galleta"/>
+            <Label text="Precio final (MXN)"/><TextField fx:id="precioField" promptText="Ej. 15.00"/>
+            <Button fx:id="guardarProductoButton" text="Agregar producto" onAction="#guardarProducto" maxWidth="Infinity" styleClass="principal"/>
+            <Button fx:id="modificarButton" text="Guardar modificación" onAction="#modificarProducto" maxWidth="Infinity"/>
+            <Button fx:id="nuevoProductoButton" text="Limpiar / Nuevo producto" onAction="#nuevoProducto" maxWidth="Infinity"/>
+          </VBox>
+        </HBox></content>
+      </Tab>
+      <Tab fx:id="tabVentas" text="3. Ventas del día">
+        <content><HBox spacing="20" styleClass="contenido">
+          <VBox spacing="12" HBox.hgrow="ALWAYS">
+            <HBox spacing="15" alignment="CENTER_LEFT"><Label text="Ventas registradas" styleClass="titulo"/><Label fx:id="fechaDiaLabel"/><Button fx:id="refrescarButton" text="Actualizar" onAction="#refrescarVentas"/></HBox>
+            <Label fx:id="resumenDiaLabel" text="0 ventas" styleClass="resumen"/>
+            <TableView fx:id="ventasTabla" VBox.vgrow="ALWAYS">
+              <columns><TableColumn fx:id="ventaFolio" text="Folio" prefWidth="70"/><TableColumn fx:id="ventaHora" text="Hora" prefWidth="100"/><TableColumn fx:id="ventaTotal" text="Total" prefWidth="105"/><TableColumn fx:id="ventaPago" text="Pago" prefWidth="85"/><TableColumn fx:id="ventaEfectivo" text="Efectivo" prefWidth="105"/><TableColumn fx:id="ventaCambio" text="Cambio" prefWidth="100"/></columns>
+            </TableView>
+            <Label text="Selecciona una venta para consultar su ticket. Se muestran las ventas de hoy." wrapText="true" styleClass="ayuda"/>
+          </VBox>
+          <VBox spacing="10" minWidth="330" prefWidth="355" maxWidth="355"><Label text="Detalle del ticket" styleClass="titulo"/><TextArea fx:id="ticketDiaArea" editable="false" wrapText="true" styleClass="ticket" VBox.vgrow="ALWAYS" promptText="Selecciona una venta."/></VBox>
+        </HBox></content>
+      </Tab>
+    </tabs>
+  </TabPane></center>
+  <bottom><Label fx:id="estadoLabel" text="Listo." maxWidth="Infinity" wrapText="true" styleClass="estado"/></bottom>
+</BorderPane>

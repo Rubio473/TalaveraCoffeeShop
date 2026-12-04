@@ -1,0 +1,5 @@
+/bin/
+/target/
+/datos/*.lck
+/datos/*.log
+/datos/*.tmp/
