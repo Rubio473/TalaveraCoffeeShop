@@ -32,7 +32,7 @@ public class AnalisisVentas {
         return texto.toString();
     }
 
-    public static String resumir(String datos) throws Exception {
+    public static String resumir(String datos, String modelo) throws Exception {
         JsonObject mensaje = new JsonObject();
         mensaje.addProperty("role","user");
         String[] filas = datos.split("\\n");
@@ -42,7 +42,7 @@ public class AnalisisVentas {
         JsonArray mensajes = new JsonArray();
         mensajes.add(mensaje);
         JsonObject solicitud = new JsonObject();
-        solicitud.addProperty("model","gemma-3-1b-it-qat");
+        solicitud.addProperty("model",modelo);
         solicitud.addProperty("temperature",0.1);
         solicitud.addProperty("max_tokens",180);
         solicitud.add("messages",mensajes);

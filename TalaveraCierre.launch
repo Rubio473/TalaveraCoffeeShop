@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<launchConfiguration type="org.eclipse.jdt.launching.localJavaApplication">
-  <stringAttribute key="org.eclipse.jdt.launching.MAIN_TYPE" value="coffeshop.Main"/>
-  <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="TalaveraCierre"/>
-  <stringAttribute key="org.eclipse.jdt.launching.VM_ARGUMENTS" value="--module-path &quot;${project_loc:/TalaveraCierre}/lib&quot; --add-modules javafx.controls,javafx.fxml -Djava.library.path=&quot;${project_loc:/TalaveraCierre}/lib&quot; -Dfile.encoding=UTF-8"/>
-  <stringAttribute key="org.eclipse.jdt.launching.WORKING_DIRECTORY" value="${project_loc:/TalaveraCierre}"/>
-  <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_PATHS"><listEntry value="/TalaveraCierre/src/coffeshop/Main.java"/></listAttribute>
-  <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_TYPES"><listEntry value="1"/></listAttribute>
-</launchConfiguration>

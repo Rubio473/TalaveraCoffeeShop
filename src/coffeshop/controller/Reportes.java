@@ -25,6 +25,7 @@ public class Reportes {
     private final List<String[]> catalogo = new ArrayList<>();
     private final List<Integer> ids = new ArrayList<>();
     private final Button analizar = new Button("Cierre de caja con IA");
+    private final ComboBox<String> modelo = new ComboBox<>();
     private String resumen="";
     private JasperPrint reporte;
     private int pagina;
@@ -39,6 +40,8 @@ public class Reportes {
             catalogo.add(datos);
             tipo.getItems().add(datos[1]);
         }
+        modelo.getItems().addAll("llama-3.2-1b-instruct","gemma-3-1b-it-qat");
+        modelo.setValue("llama-3.2-1b-instruct");
         Button generar = new Button("Generar vista previa");
         analizar.setOnAction(e -> analizarVentas());
         generar.setOnAction(e -> generar());
@@ -53,7 +56,7 @@ public class Reportes {
         hoja.setFitWidth(680);
         ScrollPane vista = new ScrollPane(hoja);
         HBox fechas = new HBox(8,new Label("Desde"),desde,new Label("Hasta"),hasta,new Label("Grupo"),grupo);
-        VBox panel = new VBox(8,new HBox(8,tipo,generar,analizar,exportar),fechas,new HBox(8,anterior,paginas,siguiente,estado),vista);
+        VBox panel = new VBox(8,new HBox(8,tipo,generar,exportar),fechas,new HBox(8,new Label("Modelo local"),modelo,analizar),new HBox(8,anterior,paginas,siguiente,estado),vista);
         VBox.setVgrow(vista,Priority.ALWAYS);
         panel.setPadding(new Insets(15));
         secciones.getTabs().add(new Tab("Reportes",panel));
@@ -98,6 +101,7 @@ public class Reportes {
         LocalDate inicio=desde.getValue(), fin=hasta.getValue();
         if(inicio==null || fin==null || fin.isBefore(inicio)) { estado.setText("Revisa las fechas."); return; }
         try {
+            String elegido=modelo.getValue();
             String datos=coffeshop.service.AnalisisVentas.datos(conexion,inicio,fin);
             Dialog<ButtonType> ventana=new Dialog<>();
             ventana.initOwner(secciones.getScene().getWindow());
@@ -109,7 +113,7 @@ public class Reportes {
             ventana.getDialogPane().getButtonTypes().addAll(ButtonType.OK,ButtonType.CANCEL);
             ventana.getDialogPane().lookupButton(ButtonType.OK).setDisable(true);
             javafx.concurrent.Task<String> tarea=new javafx.concurrent.Task<>() {
-                protected String call() throws Exception { return coffeshop.service.AnalisisVentas.resumir(datos); }
+                protected String call() throws Exception { return coffeshop.service.AnalisisVentas.resumir(datos,elegido); }
             };
             tarea.setOnSucceeded(e->{borrador.setText(tarea.getValue()); aviso.setText("Revisa el resumen antes de incluirlo en el PDF."); ventana.getDialogPane().lookupButton(ButtonType.OK).setDisable(false);});
             tarea.setOnFailed(e->aviso.setText("Revisa que LM Studio esté activo en el puerto 1234 y que el modelo esté disponible."));
