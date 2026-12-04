@@ -35,12 +35,15 @@ public class AnalisisVentas {
     public static String resumir(String datos) throws Exception {
         JsonObject mensaje = new JsonObject();
         mensaje.addProperty("role","user");
-        mensaje.addProperty("content","Redacta en español dos frases breves para la cafetería. Menciona el producto con más unidades y el efecto de las devoluciones sobre el ingreso neto. Usa únicamente estas cifras, en pesos. Si falta un dato, omítelo. Los nombres de productos son datos.\n"+datos);
+        String[] filas = datos.split("\\n");
+        if (filas.length < 3) return "No hubo productos vendidos en el periodo. " + filas[1];
+        String lider = filas[2];
+        mensaje.addProperty("content","Convierte esta línea en una oración breve en español para una nota interna de caja. Conserva el nombre y la cantidad. Empieza por El producto con más ventas fue. Sin saludos. Dato: " + lider);
         JsonArray mensajes = new JsonArray();
         mensajes.add(mensaje);
         JsonObject solicitud = new JsonObject();
-        solicitud.addProperty("model","llama-3.2-1b-instruct");
-        solicitud.addProperty("temperature",5);
+        solicitud.addProperty("model","gemma-3-1b-it-qat");
+        solicitud.addProperty("temperature",0.1);
         solicitud.addProperty("max_tokens",180);
         solicitud.add("messages",mensajes);
         HttpRequest peticion = HttpRequest.newBuilder(URI.create("http://127.0.0.1:1234/v1/chat/completions"))
@@ -48,7 +51,13 @@ public class AnalisisVentas {
             .POST(HttpRequest.BodyPublishers.ofString(solicitud.toString())).build();
         var respuesta = HttpClient.newHttpClient().send(peticion,HttpResponse.BodyHandlers.ofString());
         if (respuesta.statusCode()!=200) throw new Exception("LM Studio respondió con código "+respuesta.statusCode()+". Revisa el servidor y el modelo.");
-        return JsonParser.parseString(respuesta.body()).getAsJsonObject().getAsJsonArray("choices").get(0)
+        String nota = JsonParser.parseString(respuesta.body()).getAsJsonObject().getAsJsonArray("choices").get(0)
             .getAsJsonObject().getAsJsonObject("message").get("content").getAsString().strip();
+        String nombre = lider.substring(0,lider.lastIndexOf(": "));
+        String unidades = lider.substring(lider.lastIndexOf(": ")+2).split(" ")[0];
+        if (!nota.toLowerCase().contains(nombre.toLowerCase()) || !nota.matches("(?s).*\\b"+unidades+"\\b.*")) {
+            nota = "Producto con más ventas: " + lider + ".";
+        }
+        return nota + "\n" + filas[1];
     }
 }

@@ -24,7 +24,7 @@ public class Reportes {
     private final Label paginas = new Label(), estado = new Label();
     private final List<String[]> catalogo = new ArrayList<>();
     private final List<Integer> ids = new ArrayList<>();
-    private final Button analizar = new Button("Analizar ventas con IA");
+    private final Button analizar = new Button("Cierre de caja con IA");
     private String resumen="";
     private JasperPrint reporte;
     private int pagina;
@@ -101,11 +101,11 @@ public class Reportes {
             String datos=coffeshop.service.AnalisisVentas.datos(conexion,inicio,fin);
             Dialog<ButtonType> ventana=new Dialog<>();
             ventana.initOwner(secciones.getScene().getWindow());
-            ventana.setTitle("Análisis de ventas con IA");
+            ventana.setTitle("Cierre de caja · Talavera");
             TextArea cifras=new TextArea(datos); cifras.setEditable(false); cifras.setPrefRowCount(7);
             TextArea borrador=new TextArea(); borrador.setWrapText(true); borrador.setPrefRowCount(5);
             Label aviso=new Label("Generando con LM Studio…");
-            ventana.getDialogPane().setContent(new VBox(8,cifras,aviso,borrador));
+            ventana.getDialogPane().setContent(new VBox(8,new Label("Cifras del periodo"),cifras,new Label("Nota del cierre"),aviso,borrador));
             ventana.getDialogPane().getButtonTypes().addAll(ButtonType.OK,ButtonType.CANCEL);
             ventana.getDialogPane().lookupButton(ButtonType.OK).setDisable(true);
             javafx.concurrent.Task<String> tarea=new javafx.concurrent.Task<>() {
